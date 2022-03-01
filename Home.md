@@ -23,3 +23,9 @@ You can use this mapping to list all the notes that refer to the note ID under t
 This option is used along side `:help :ZkHover` command. zettelkasten.nvim automatically sets `keywordprg` option for the markdown buffer if it has not been set before. Once it's set, you can press `K` over a note ID and can see its title. If you want to preview the note in the `:help preview-window`, then you can customize this option to `setlocal keywordprg=:ZkHover\ -preview`.
 
 ![zlhover](https://user-images.githubusercontent.com/932717/156255399-613694f9-6f78-414c-8e5b-7f65dc3f8c81.gif)
+
+## Browse Notes
+
+By default, zettelkasten.nvim uses a date based ID system. This allows you to maintain the same ID while changing the title of your note as you please. Since the file names are just IDs, it's hard to see what they are about. This is where the browser comes in. Run `:ZkBrowse` or `edit zk://browser` and you'll see your notes along with their titles. In here, you can use `K` to also preview the notes or use tags to jump to them or list other tags.
+
+![zkbrowse](https://user-images.githubusercontent.com/932717/156257113-e2a5fe94-1b70-4904-bff8-5d669c95b7af.gif)
