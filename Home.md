@@ -29,3 +29,21 @@ This option is used along side `:help :ZkHover` command. zettelkasten.nvim autom
 By default, zettelkasten.nvim uses a date based ID system. This allows you to maintain the same ID while changing the title of your note as you please. Since the file names are just IDs, it's hard to see what they are about. This is where the browser comes in. Run `:ZkBrowse` or `edit zk://browser` and you'll see your notes along with their titles. In here, you can use `K` to also preview the notes or use tags to jump to them or list other tags.
 
 ![zkbrowse](https://user-images.githubusercontent.com/932717/156257113-e2a5fe94-1b70-4904-bff8-5d669c95b7af.gif)
+
+## Preview Images on macOS
+
+Put this in your `markdown.lua` file to preview an image file on macOS.
+
+```lua
+if vim.fn.executable("qlmanage") == 1 then
+    vim.api.nvim_buf_set_keymap(
+        0,
+        "n",
+        "<leader>p",
+        ':call jobstart(["qlmanage", "-p", expand("<cfile>")], {"cwd": expand("%:h")})<CR>',
+        { noremap = true, silent = true, nowait = true }
+    )
+end
+```
+
+![preview](https://user-images.githubusercontent.com/932717/156478763-fd89cfbb-6b63-4e29-9580-d38ae67a10ea.gif)
