@@ -47,3 +47,24 @@ end
 ```
 
 ![preview](https://user-images.githubusercontent.com/932717/156478763-fd89cfbb-6b63-4e29-9580-d38ae67a10ea.gif)
+
+## Insert Table of Contents to a Note
+
+This snippet is directly taken from the [documentation](https://github.com/Furkanzmc/zettelkasten.nvim/blob/master/doc/zettelkasten.txt). Add the following code to your `markdown.lua` file:
+
+```lua
+vim.api.nvim_buf_add_user_command(0, "ZkInsertTOC", function(opts)
+    vim.api.nvim_buf_set_lines(
+        vim.api.nvim_get_current_buf(),
+        opts.line1,
+        opts.line2,
+        true,
+        require("zettelkasten").get_toc(opts.args)
+    )
+end, {
+    nargs = 1,
+    range = true,
+})
+```
+
+![zkinserttoc](https://user-images.githubusercontent.com/932717/157366742-94ceac73-093a-4e96-950c-78a9685b69c7.gif)
