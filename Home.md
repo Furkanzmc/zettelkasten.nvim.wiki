@@ -68,3 +68,20 @@ end, {
 ```
 
 ![zkinserttoc](https://user-images.githubusercontent.com/932717/157366742-94ceac73-093a-4e96-950c-78a9685b69c7.gif)
+
+## Generate Tags Using Universal Tags
+
+Credit goes to [Edwin Wenink](https://www.edwinwenink.xyz/posts/43-notes_tagging/#installing-and-configuring-ctags).
+
+```lua
+if vim.fn.executable("ctags") == 1 then
+    vim.api.nvim_buf_add_user_command(
+        0,
+        "MdZkUpdateTags",
+        "!ctags -R --langdef=markdowntags --languages=markdowntags --langmap=markdowntags:.md --kinddef-markdowntags=t,tag,tags --mline-regex-markdowntags='/(^|[[:space:]])\\#(\\w\\S*)/\\2/t/{mgroup=1}' .",
+        {
+            range = false,
+        }
+    )
+end
+```
