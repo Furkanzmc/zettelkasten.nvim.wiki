@@ -85,3 +85,9 @@ if vim.fn.executable("ctags") == 1 then
     )
 end
 ```
+
+## View Note Outline Using TagBar
+
+Install [TagBar](https://github.com/preservim/tagbar) and while viewing your note, run `:TagBar` to view the outline of your note.
+
+<img width="1060" alt="Screen Shot 2022-05-21 at 16 05 45" src="https://user-images.githubusercontent.com/932717/169667395-7c06a95c-fd5e-4208-a93c-3bf6ab71ded2.png">
